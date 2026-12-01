@@ -287,9 +287,6 @@ publicacao.addEventListener("click", async (evento) => {
     abrirTelaEdicao(post);
     return;
   }
-  if(acao === "cancel-edit-post"){
-    post.editandoLegenda = false;
-  }
 
   if (acao === "delete-post") {
         const resposta = await fetch(
@@ -379,9 +376,6 @@ publicacao.addEventListener("submit", async (evento) => {
     await carregarPosts();
     return;
 }
-
-  //const input = form.elements.comentario;
-  //post.adicionarComentario(input.value);
   if (acao === "save-comment") {
     const li = form.closest("li");
     const commentId = Number(li.dataset.commentId);
