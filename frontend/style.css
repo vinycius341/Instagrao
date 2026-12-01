@@ -1,0 +1,454 @@
+/* =========================================================
+   1. RESET E ESTRUTURA DA PÁGINA (FUNDO CINZA ORIGINAL)
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #fafafa;
+  color: #262626;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 80px;
+}
+
+main {
+  flex: 1;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   2. BARRA SUPERIOR FIXA (NAVBAR EM DEGRADÊ ROXO)
+   ========================================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: linear-gradient(90deg, #581c87 0%, #7c3aed 50%, #9333ea 100%);
+  border-bottom: 1px solid #6b21a8;
+  box-shadow: 0 2px 10px rgba(88, 28, 135, 0.2);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-conteudo {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  color: #ffffff;
+  user-select: none;
+}
+
+.logo-icone {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+#btn-nova-publicacao {
+  background-color: #ffffff;
+  color: #6b21a8;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+#btn-nova-publicacao:hover {
+  background-color: #f3e8ff;
+  transform: scale(1.02);
+}
+
+/* =========================================================
+   3. BARRA DE PERFIL DO USUÁRIO (ACIMA DO FEED)
+   ========================================================= */
+.perfil-barra {
+  max-width: 470px;
+  width: 100%;
+  margin: 0 auto 16px auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.perfil-info {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.perfil-info span {
+  font-size: 12px;
+  color: #8e8e8e;
+}
+
+/* =========================================================
+   4. CONTAINER CENTRAL DAS 3 TELAS
+   ========================================================= */
+#tela-feed,
+#tela-criar,
+#tela-editar {
+  max-width: 470px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+/* =========================================================
+   5. CARD DE PUBLICAÇÃO NO FEED
+   ========================================================= */
+.post-card {
+  background-color: #ffffff;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+}
+
+.post-autor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.post-opcoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-acao-icone {
+  background: none;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 2px 4px;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn-acao-icone:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.post-imagem {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+  display: block;
+  background-color: #efefef;
+}
+
+.post-acoes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 6px 14px;
+}
+
+.btn-icone {
+  background: none;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: #ed4956;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.btn-icone:hover {
+  transform: scale(1.1);
+}
+
+.icone-comentario {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 20px;
+  color: #262626;
+}
+
+.icone-comentario small {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.post-curtidas {
+  padding: 0 14px 6px 14px;
+  font-size: 14px;
+}
+
+.post-legenda {
+  padding: 0 14px 8px 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.post-comentarios {
+  list-style: none;
+  padding: 0 14px;
+}
+
+.post-comentarios li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.post-comentarios li span {
+  flex: 1;
+  word-break: break-word;
+}
+
+.post-comentarios .btn-acao-icone {
+  font-size: 13px;
+}
+
+/* Formulário de edição inline do comentário (na mesma linha) */
+.form-editar-comentario {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.form-editar-comentario input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fafafa;
+  outline: none;
+}
+
+.form-editar-comentario input:focus {
+  border-color: #7c3aed;
+}
+
+.form-editar-comentario .form-acoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+.form-editar-comentario .form-acoes button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.post-data {
+  display: block;
+  padding: 6px 14px 12px 14px;
+  font-size: 11px;
+  color: #8e8e8e;
+  text-transform: uppercase;
+}
+
+.form-comentario {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #efefef;
+  padding: 10px 14px;
+  gap: 8px;
+}
+
+.form-comentario input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+.btn-publicar-comentario {
+  background: none;
+  border: none;
+  color: #7c3aed;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-publicar-comentario:hover {
+  color: #5b21b6;
+}
+
+/* =========================================================
+   6. TELAS DE CRIAR E EDITAR PUBLICAÇÃO
+   ========================================================= */
+#tela-criar,
+#tela-editar {
+  background-color: #ffffff;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+#tela-criar h2,
+#tela-editar h2 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+#form-novo-post div,
+#form-editar-post div {
+  margin-bottom: 16px;
+}
+
+#form-novo-post label:not(.upload-box),
+#form-editar-post label:not(.upload-box) {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 24px 16px;
+  border: 2px dashed #dbdbdb;
+  border-radius: 8px;
+  background-color: #fafafa;
+  color: #7c3aed;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.upload-box:hover {
+  background-color: #f3e8ff;
+  border-color: #7c3aed;
+}
+
+.upload-icone {
+  font-size: 28px;
+  line-height: 1;
+}
+
+#form-novo-post input[type="text"],
+#form-editar-post input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fafafa;
+}
+
+#edit-preview-imagem {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.form-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+  margin-bottom: 0 !important;
+}
+
+.form-acoes button {
+  background-color: #7c3aed;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.form-acoes button:hover {
+  background-color: #6d28d9;
+}
+
+/* =========================================================
+   7. RODAPÉ NO FINAL DA PÁGINA
+   ========================================================= */
+.rodape {
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 12px;
+  color: #8e8e8e;
+}

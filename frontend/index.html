@@ -1,63 +1,94 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instagrao</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagrão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <header>
-        <h1>Instagrao</h1>
-    </header>
+<header class="navbar">
+    <div class="navbar-conteudo">
+        <div class="logo">
+        <div class="logo-icone">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+        </div>
+        <span>Instagrão</span>
+        </div>
+        <button type="button" id="btn-nova-publicacao">+ Nova Publicação</button>
+    </div>
+</header>
+
+  <main>
     <section id="tela-feed">
-        <button type="button" id="btn-nova-publicacao">+Nova Publicação</button>
-        <div id="publicacao"></div>
+      <div id="publicacao"></div>
     </section>
-    
+
     <section id="tela-criar" hidden>
-        <h2>Nova Publicação</h2>
-        <form id="form-novo-post" >
-            
-            <div>
-                <label for="input-imagem">Selecionar imagem:</label>
-                <input type="file" id="input-imagem" accept="image/*" required />
-            </div>
-            <div>
-                <label for="input-descricao">Descrição:</label>
-                <input type="text" id="input-descricao" placeholder="Escreva uma legenda..." required />
-            </div>
-            <button type="submit">Publicar</button>
-            <button type="button" id="btn-cancelar-post">Cancelar</button>
-        </form>
+      <h2>Nova Publicação</h2>
+      <form id="form-novo-post">
+        <div>
+          <label for="input-imagem" class="upload-box">
+            <span class="upload-icone">+</span>
+            <span id="texto-arquivo">Selecionar arquivo</span>
+          </label>
+          <input type="file" id="input-imagem" accept="image/*" hidden required />
+        </div>
+        <div>
+          <label for="input-descricao">Descrição:</label>
+          <input type="text" id="input-descricao" placeholder="Escreva uma legenda..." required />
+        </div>
+        <div class="form-acoes">
+          <button type="button" id="btn-cancelar-post">Cancelar</button>
+          <button type="submit">Publicar</button>
+        </div>
+      </form>
     </section>
 
     <section id="tela-editar" hidden>
-        <h2>Editar Publicação</h2>
-        <form id="form-editar-post">
-            <input type="hidden" id="edit-post-id" />
-            <div>
-                <img id="edit-preview-imagem" src="" alt="Prévia atual" style="max-width: 250px; display: block; margin-bottom: 8px;" />
-                <label for="edit-input-imagem">Trocar imagem (opcional):</label>
-                <input type="file" id="edit-input-imagem" accept="image/*" />
-            </div>
-            <div>
-                <label for="edit-input-descricao">Descrição:</label>
-                <input type="text" id="edit-input-descricao" required />
-            </div>
-            <button type="submit">Salvar Alterações</button>
-            <button type="button" id="btn-cancelar-editar">Cancelar</button>
-        </form>
+      <h2>Editar Publicação</h2>
+      <form id="form-editar-post">
+        <input type="hidden" id="edit-post-id" />
+
+        <div>
+          <img id="edit-preview-imagem" src="" alt="Prévia da publicação" />
+        </div>
+
+        <div>
+          <label for="edit-input-imagem" class="upload-box">
+            <span class="upload-icone">+</span>
+            <span id="edit-texto-arquivo">Trocar imagem (opcional)</span>
+          </label>
+          <input type="file" id="edit-input-imagem" accept="image/*" hidden />
+        </div>
+
+        <div>
+          <label for="edit-input-descricao">Descrição:</label>
+          <input type="text" id="edit-input-descricao" required />
+        </div>
+
+        <div class="form-acoes">
+          <button type="button" id="btn-cancelar-editar">Cancelar</button>
+          <button type="submit">Salvar Alterações</button>
+        </div>
+      </form>
     </section>
+  </main>
 
-    <main >
+  <footer class="rodape">
+    Instagrão - 2026
+  </footer>
 
-    </main>
-    <footer>
-        <p>Instagrao - 2026</p>
-    </footer>
-    <script src="js/post.js"></script>
-    <script src="js/data.js"></script>
-    <script src="js/render.js"></script>
+  <script src="js/post.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
 </body>
 </html>

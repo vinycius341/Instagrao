@@ -3,10 +3,20 @@ const telaFeed = document.getElementById("tela-feed");
 const telaCriar = document.getElementById("tela-criar");
 const telaEditar = document.getElementById("tela-editar");
 
+const inputImagemCriar = document.getElementById("input-imagem");
+const textoArquivo = document.getElementById("texto-arquivo");
+
+inputImagemCriar.addEventListener("change", () => {
+  textoArquivo.textContent = inputImagemCriar.files[0]
+    ? inputImagemCriar.files[0].name
+    : "Selecionar arquivo";
+});
+
 function mostrarTela(tela) {
   telaFeed.hidden = tela !== "feed";
   telaCriar.hidden = tela !== "criar";
   telaEditar.hidden = tela !== "editar";
+  btnNovaPublicacao.hidden = tela !== "feed";
 }
 
 async function carregarPosts() {
@@ -39,7 +49,8 @@ async function carregarPosts() {
 function renderizarCardPostagem(postagens) {
 
     //só formatação de data para o padrão
-    const dataFormatada=postagens.createdAt.toLocaleString("pt-BR",{
+    const dataObj = new Date(postagens.createdAt);
+    const dataFormatada=dataObj.toLocaleString("pt-BR",{
         day: "2-digit",
         month: "2-digit",
         year: "numeric",
@@ -47,82 +58,90 @@ function renderizarCardPostagem(postagens) {
         minute: "2-digit"
     });
 
-    const listaComentarios=postagens.comments.map(
+    const urlImagem = postagens.image.startsWith("http")
+    ? postagens.image
+    : `http://localhost:3000${postagens.image}`;
+
+    const listaComentarios=(postagens.comments || []).map(
         (c)=>
         c.editando
             ? `
                 <li data-comment-id="${c.id}">
-                <form data-action="save-comment">
-                    <input type="text" name="comentarioEditado" value="${c.content}" required />
-                    <button type="submit">Salvar</button>
-                    <button type="button" data-action="cancel-edit-comment">Cancelar</button>
-                </form>
+                    <form class="form-editar-comentario" data-action="save-comment">
+                        <input type="text" name="comentarioEditado" value="${c.content}" required />
+                        <div class="form-acoes">
+                            <button type="button" data-action="cancel-edit-comment">Cancelar</button>
+                            <button type="submit">Salvar</button>
+                        </div>
+                    </form>
                 </li>
             `
             : `
                 <li data-comment-id="${c.id}">
-                <span>${c.content}</span>
-                <button type="button" data-action="edit-comment">Editar</button>
-                <button type="button" data-action="delete-comment">Excluir</button>
+                    <span>${c.content}</span>
+                    <button type="button" class="btn-acao-icone" data-action="edit-comment" title="Editar">✏️</button>
+                    <button type="button" class="btn-acao-icone" data-action="delete-comment" title="Excluir">🗑️</button>
                 </li>
             `
         ).join("");
 
-    const blocoLegenda=postagens.editandoLegenda ?
-    `
-        <form data-action="save-post">
-            <div>
-                <label>Trocar imagem (opcional):</label>
-                <input type="file" name="novaImagem" accept="image/*" />
-            </div>
-            <div>
-                <label>Descrição:</label>
-                <input type="text" name="legenda" value="${postagens.description}" required />
-            </div>
-            <button type="submit">Salvar</button>
-            <button type="button" data-action="cancel-edit-post">Cancelar</button>
-        </form>
-    
-    `
-    :`
-        <div>
-            <p>${postagens.description}</p>
-            <button type="button" data-action="edit-post">Editar Legenda</button>
-            <button type="button" data-action="delete-post">Excluir Post</button>
-        </div>
-    `;
+        const totalComentarios = (postagens.comments || []).length;
    
   return `
-            <article data-post-id=${postagens.id}>
-                
-                <img
-                    src="http://localhost:3000${postagens.image}"
-                    alt="${postagens.description}"
-                />
-                ${blocoLegenda}
-                <small>Publicado: ${dataFormatada}</small>
-                
-                <div>
-                    <button type="button" data-action="like">
-                    ${postagens.liked ? "♥" : "♡"} ${postagens.likes}
-                    </button>
-                    <span> 🗩 ${postagens.comments.length} comentários</span>
-                </div>
+    <article class="post-card" data-post-id="${postagens.id}">
+      <div class="post-header">
+        <div class="post-autor">
+          <div class="avatar">IG</div>
+          <span class="username">instagrao_oficial</span>
+        </div>
+        <div class="post-opcoes">
+          <button type="button" class="btn-acao-icone" data-action="edit-post" title="Editar">✏️</button>
+          <button type="button" class="btn-acao-icone" data-action="delete-post" title="Excluir">🗑️</button>
+        </div>
+      </div>
 
-                <ul>${listaComentarios}</ul>
-                <form data-action="add-comment">
-                    <input type="text" name="comentario" placeholder="Adicione um comentário..." required />
-                    <button type="submit">Comentar</button>
-                </form>
+      <img
+        class="post-imagem"
+        src="${urlImagem}"
+        alt="${postagens.description}"
+      />
 
-            </article>`;
+      <div class="post-acoes">
+        <button type="button" class="btn-icone" data-action="like">
+          ${postagens.liked ? "♥" : "♡"}
+        </button>
+            <div class="post-acoes">
+                  <span class="icone-comentario">💬 <small>${totalComentarios}</small>
+                </span>
+            </div>
+        
+      </div>
+
+      <div class="post-curtidas">
+        <strong>${postagens.likes} ${postagens.likes === 1 ? "curtida" : "curtidas"}</strong>
+      </div>
+
+      <div class="post-legenda">
+        <p><strong>instagrao_oficial</strong> ${postagens.description}</p>
+      </div>
+
+      <ul class="post-comentarios">${listaComentarios}</ul>
+
+      <time class="post-data">${dataFormatada}</time>
+
+      <form class="form-comentario" data-action="add-comment">
+        <input type="text" name="comentario" placeholder="Adicione um comentário..." required />
+        <button type="submit" class="btn-publicar-comentario">Publicar</button>
+      </form>
+    </article>
+    `;
 }
 function renderizarFeed(listaPostagens ){
     //garantia ordem cronológica das postagens
     const ordenados=[...listaPostagens].sort(
-        (a,b)=>b.createdAt-a.createdAt
+        (a,b)=>new Date(b.createdAt) - new Date(a.createdAt)
     );
-    publicacao.innerHTML=listaPostagens.map(renderizarCardPostagem).join("")
+    publicacao.innerHTML=ordenados.map(renderizarCardPostagem).join("")
 
 }
 //elemntos de criar novo post
@@ -176,17 +195,29 @@ formNovoPost.addEventListener("submit", async (evento) => {
 });
 const formEditarPost = document.getElementById("form-editar-post");
 const btnCancelarEditar = document.getElementById("btn-cancelar-editar");
+const inputImagemEditar = document.getElementById("edit-input-imagem");
+const textoArquivoEditar = document.getElementById("edit-texto-arquivo");
+
+inputImagemEditar.addEventListener("change", () => {
+  textoArquivoEditar.textContent = inputImagemEditar.files[0]
+    ? inputImagemEditar.files[0].name
+    : "Trocar imagem (opcional)";
+});
 
 function abrirTelaEdicao(post) {
-  document.getElementById("edit-post-id").value = post.id;
-  document.getElementById("edit-preview-imagem").src = `http://localhost:3000${post.image}`;
+document.getElementById("edit-post-id").value = post.id;
+  document.getElementById("edit-preview-imagem").src = post.image.startsWith("http")
+    ? post.image
+    : `http://localhost:3000${post.image}`;
   document.getElementById("edit-input-descricao").value = post.description;
   document.getElementById("edit-input-imagem").value = "";
+  textoArquivoEditar.textContent = "Trocar imagem (opcional)";
   mostrarTela("editar");
 }
 
 btnCancelarEditar.addEventListener("click", () => {
   formEditarPost.reset();
+  textoArquivoEditar.textContent = "Trocar imagem (opcional)";
   mostrarTela("feed");
 });
 
@@ -349,14 +380,6 @@ publicacao.addEventListener("submit", async (evento) => {
     return;
 }
 
-  if (acao === "save-post") {
-    const input = form.elements.legenda;
-    const inputNovaImagem = form.elements.novaImagem;
-    const arquivo = inputNovaImagem.files[0];
-
-    const urlNovaImagem = arquivo ? URL.createObjectURL(arquivo) : null;
-    post.editarPost(input.value, urlNovaImagem);
-  }
   //const input = form.elements.comentario;
   //post.adicionarComentario(input.value);
   if (acao === "save-comment") {
